@@ -1,9 +1,9 @@
+import { RouterProvider } from "react-router-dom";
+
+import { appRouter } from "@/router/router";
+
 export function App() {
-  return (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="font-medium">Hello World</div>
-    </div>
-  )
+  return <RouterProvider router={appRouter} />;
 }
 
-export default App
+export default App;
