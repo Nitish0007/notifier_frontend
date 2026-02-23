@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Dashboard",
+    "icon": "LayoutDashboard",
+    "to": "/:accountId/dashboard"
+  },
+  {
+    "label": "Configurations",
+    "icon": "Settings2",
+    "to": "/:accountId/configurations"
+  },
+  {
+    "label": "Notifications",
+    "icon": "BellRing",
+    "to": "/:accountId/notifications"
+  }
+]

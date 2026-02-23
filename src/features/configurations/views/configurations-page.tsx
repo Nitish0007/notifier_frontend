@@ -4,7 +4,7 @@ import { Plus, Settings2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ConfigurationItem } from "@/features/settings/components/configuration-item";
+import { ConfigurationItem } from "@/features/configurations/components/configuration-item";
 import {
   Dialog,
   DialogContent,
@@ -27,8 +27,8 @@ import {
   useCreateConfigurationMutation,
   useUpdateConfigurationMutation,
   useDeleteConfigurationMutation,
-} from "@/features/settings/services/settings-api";
-import { defaultConfigData, notificationTypes, type Configuration } from "@/features/settings/types";
+} from "@/features/configurations/services/settings-api";
+import { defaultConfigData, notificationTypes, type Configuration } from "@/features/configurations/types";
 import { getApiErrorMessage } from "@/shared/lib/get-api-error-message";
 import { useAppSelector } from "@/shared/store/hooks";
 

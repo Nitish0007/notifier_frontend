@@ -5,7 +5,7 @@ import type {
   CreateConfigurationPayload,
   GetConfigurationsResponse,
   UpdateConfigurationPayload,
-} from "@/features/settings/types";
+} from "@/features/configurations/types";
 
 type AccountScopedArg = {
   accountId: string;

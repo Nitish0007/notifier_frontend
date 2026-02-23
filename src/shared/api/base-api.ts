@@ -38,6 +38,6 @@ export const baseApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Auth", "AccountSettings", "NotificationConfigurations"],
+  tagTypes: ["Auth", "AccountSettings", "NotificationConfigurations", "Notifications"],
   endpoints: () => ({}),
 });

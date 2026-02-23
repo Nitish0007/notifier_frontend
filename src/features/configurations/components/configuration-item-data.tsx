@@ -5,7 +5,7 @@ import type {
   ConfigurationData,
   SmtpConfigurationData,
   InAppConfigurationData,
-} from "@/features/settings/types";
+} from "@/features/configurations/types";
 
 type Props = {
   config: Configuration;

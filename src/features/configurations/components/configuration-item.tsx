@@ -21,13 +21,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ConfigurationItemData } from "@/features/settings/components/configuration-item-data";
+import { ConfigurationItemData } from "@/features/configurations/components/configuration-item-data";
 import {
   notificationTypes,
   defaultConfigData,
   type Configuration,
   type ConfigurationData,
-} from "@/features/settings/types";
+} from "@/features/configurations/types";
 
 type ConfigurationItemProps = {
   canDelete: boolean;

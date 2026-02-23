@@ -1,19 +1,14 @@
-import { BellRing, LayoutDashboard, Settings2 } from "lucide-react";
+import * as Icons from "lucide-react";
+import { BellRing } from "lucide-react";
 import { NavLink, useParams } from "react-router-dom";
 import { useSidebar } from "./sidebar-context";
+import sidebarConfig from "@/config/sidebar.json";
 
-const navItems = [
-  {
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    to: (accountId: string) => `/${accountId}/dashboard`,
-  },
-  {
-    label: "Configurations",
-    icon: Settings2,
-    to: (accountId: string) => `/${accountId}/configurations`,
-  },
-];
+interface NavItem {
+  label: string;
+  icon: string;
+  to: string;
+}
 
 export function Sidebar() {
   const { accountId = "" } = useParams();
@@ -38,25 +33,30 @@ export function Sidebar() {
 
       {/* Nav links */}
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        {navItems.map(({ label, icon: Icon, to }) => (
-          <NavLink
-            key={label}
-            to={to(accountId)}
-            title={collapsed ? label : undefined}
-            className={({ isActive }) =>
-              [
-                "flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                collapsed ? "justify-center px-0" : "",
-              ].join(" ")
-            }
-          >
-            <Icon className="size-4 shrink-0" />
-            {!collapsed && <span className="truncate">{label}</span>}
-          </NavLink>
-        ))}
+        {(sidebarConfig as NavItem[]).map((item) => {
+          const Icon = Icons[item.icon as keyof typeof Icons] as Icons.LucideIcon;
+          const href = item.to.replace(":accountId", accountId);
+
+          return (
+            <NavLink
+              key={item.label}
+              to={href}
+              title={collapsed ? item.label : undefined}
+              className={({ isActive }) =>
+                [
+                  "flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                    : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                  collapsed ? "justify-center px-0" : "",
+                ].join(" ")
+              }
+            >
+              <Icon className="size-4 shrink-0" />
+              {!collapsed && <span className="truncate">{item.label}</span>}
+            </NavLink>
+          );
+        })}
       </nav>
 
       {/* Footer hint */}
